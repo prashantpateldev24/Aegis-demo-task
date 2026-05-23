@@ -1,0 +1,10 @@
+{
+  "event_type": "RuntimeEvent",
+  "event_id": "rt-billing-002",
+  "timestamp": "2026-05-22T10:08:00Z",
+  "host_id": "host-prod-k8s-7",
+  "pid": 5510,
+  "workload_id": "billing-summarizer",
+  "tools_called": ["stripe_read", "internal_summarize", "s3_admin_delete"],
+  "destination": "internal"
+}

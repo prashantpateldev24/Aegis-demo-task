@@ -1,0 +1,9 @@
+{
+  "event_type": "CapabilityHint",
+  "event_id": "cap-002",
+  "timestamp": "2026-05-22T10:06:00Z",
+  "repo": "acme/billing-bot",
+  "workload_id": "billing-summarizer",
+  "detected_imports": ["crewai", "aegislib"],
+  "config_files": [".cursor/mcp.json"]
+}

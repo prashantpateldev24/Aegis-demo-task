@@ -1,0 +1,8 @@
+{
+  "event_type": "NHIManifest",
+  "event_id": "nhi-001",
+  "timestamp": "2026-05-22T10:02:30Z",
+  "nhi_id": "role-aegis-shadow-agent",
+  "attached_workload": "claims-processor",
+  "permissions": ["aurora:read", "secrets:get"]
+}

@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "event_type": "RuntimeEvent",
+      "event_id": "rt-claims-001",
+      "timestamp": "2026-05-22T10:00:00Z",
+      "host_id": "host-prod-k8s-7",
+      "pid": 4421,
+      "tools_called": ["aurora_read"],
+      "data_classes": ["claims_data"]
+    },
+    {
+      "event_type": "NHIManifest",
+      "event_id": "nhi-001",
+      "timestamp": "2026-05-22T10:02:30Z",
+      "nhi_id": "role-aegis-shadow-agent",
+      "attached_workload": "claims-processor"
+    },
+    {
+      "event_type": "CapabilityHint",
+      "event_id": "cap-001",
+      "timestamp": "2026-05-22T09:58:00Z",
+      "repo": "acme/claims-agent",
+      "workload_id": "claims-processor",
+      "framework_hint": "autogen",
+      "detected_imports": ["langchain", "langchain_anthropic"],
+      "data_classes": ["PHI", "claims_data"]
+    },
+    {
+      "event_type": "RuntimeEvent",
+      "event_id": "rt-claims-002",
+      "timestamp": "2026-05-22T10:04:15Z",
+      "host_id": "host-prod-k8s-7",
+      "pid": 4421,
+      "nhi_id": "role-aegis-shadow-agent",
+      "workload_id": "claims-processor",
+      "provider": "anthropic",
+      "tools_called": ["external_llm_call", "aurora_read"],
+      "data_classes": ["PHI", "claims_data"],
+      "destination": "https://api.anthropic.com/v1/messages"
+    }
+  ]
+}

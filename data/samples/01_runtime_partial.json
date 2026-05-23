@@ -1,0 +1,10 @@
+{
+  "event_type": "RuntimeEvent",
+  "event_id": "rt-claims-001",
+  "timestamp": "2026-05-22T10:00:00Z",
+  "host_id": "host-prod-k8s-7",
+  "pid": 4421,
+  "tools_called": ["aurora_read"],
+  "data_classes": ["claims_data"],
+  "network_destinations": ["internal-aurora.cluster.local"]
+}

@@ -1,0 +1,14 @@
+{
+  "event_type": "RuntimeEvent",
+  "event_id": "rt-claims-002",
+  "timestamp": "2026-05-22T10:04:15Z",
+  "host_id": "host-prod-k8s-7",
+  "pid": 4421,
+  "nhi_id": "role-aegis-shadow-agent",
+  "workload_id": "claims-processor",
+  "provider": "anthropic",
+  "model": "claude-3-5-sonnet",
+  "tools_called": ["external_llm_call", "aurora_read"],
+  "data_classes": ["PHI", "claims_data"],
+  "destination": "https://api.anthropic.com/v1/messages"
+}

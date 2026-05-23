@@ -1,0 +1,263 @@
+{
+  "agents": [
+    {
+      "agent_id": "agent_001",
+      "nhi_id": "role-aegis-shadow-agent",
+      "workload_id": "claims-processor",
+      "framework": "langchain",
+      "provider": "anthropic",
+      "data_classes": [
+        "PHI",
+        "claims_data"
+      ],
+      "tools": [
+        "aurora_read",
+        "external_llm_call",
+        "invoke:external_llm"
+      ],
+      "risk_score": 100,
+      "risk_tier": "HIGH",
+      "recommended_policy": "phi-handling-v3",
+      "correlation_confidence": 0.99,
+      "policy_recommendation": {
+        "policy": "phi-handling-v3",
+        "confidence": 0.99,
+        "evidence": [
+          "Agent accessed PHI",
+          "Agent called external LLM provider",
+          "Agent does not use aegislib",
+          "Tools in use: aurora_read, external_llm_call, invoke:external_llm"
+        ],
+        "rationale": "PHI exposure to external LLM requires strict PHI handling controls."
+      },
+      "risk_findings": [
+        {
+          "rule_id": "R1_PHI_EXTERNAL_LLM",
+          "title": "PHI sent to external LLM",
+          "severity": "HIGH",
+          "description": "Agent processes PHI-class data and communicates with an external LLM provider.",
+          "evidence": [
+            "data_classes includes PHI: ['PHI', 'claims_data']",
+            "external destination/provider: ['internal-aurora.cluster.local', 'https://api.anthropic.com/v1/messages']"
+          ]
+        },
+        {
+          "rule_id": "R2_NO_AEGIS_SDK",
+          "title": "Agent framework without Aegis SDK",
+          "severity": "HIGH",
+          "description": "Repository or runtime signals show an agent framework without aegislib instrumentation.",
+          "evidence": [
+            "framework detected: langchain",
+            "imports: ['langchain', 'langchain_anthropic', 'boto3']",
+            "aegislib not present"
+          ]
+        },
+        {
+          "rule_id": "R3_UNEXPECTED_TOOL",
+          "title": "Unexpected tool or permission use",
+          "severity": "HIGH",
+          "description": "Agent invoked tools outside its established baseline set.",
+          "evidence": [
+            "baseline tools: ['aurora_read']",
+            "unexpected tools: ['invoke:external_llm', 'external_llm_call']"
+          ]
+        }
+      ],
+      "graph": {
+        "agent_id": "agent_001",
+        "nodes": [
+          {
+            "id": "agent_001",
+            "label": "agent_001",
+            "type": "agent"
+          },
+          {
+            "id": "agent_001_identity",
+            "label": "role-aegis-shadow-agent",
+            "type": "identity"
+          },
+          {
+            "id": "agent_001_tool_aurora_read",
+            "label": "aurora_read",
+            "type": "tool"
+          },
+          {
+            "id": "agent_001_tool_invoke:external_llm",
+            "label": "invoke:external_llm",
+            "type": "tool"
+          },
+          {
+            "id": "agent_001_tool_external_llm_call",
+            "label": "external_llm_call",
+            "type": "tool"
+          },
+          {
+            "id": "agent_001_dc_PHI",
+            "label": "PHI",
+            "type": "data_class"
+          },
+          {
+            "id": "agent_001_dc_claims_data",
+            "label": "claims_data",
+            "type": "data_class"
+          },
+          {
+            "id": "agent_001_policy",
+            "label": "phi-handling-v3",
+            "type": "policy"
+          }
+        ],
+        "edges": [
+          {
+            "source": "agent_001",
+            "target": "agent_001_identity",
+            "label": "has_identity"
+          },
+          {
+            "source": "agent_001",
+            "target": "agent_001_tool_aurora_read",
+            "label": "uses_tool"
+          },
+          {
+            "source": "agent_001",
+            "target": "agent_001_tool_invoke:external_llm",
+            "label": "uses_tool"
+          },
+          {
+            "source": "agent_001",
+            "target": "agent_001_tool_external_llm_call",
+            "label": "uses_tool"
+          },
+          {
+            "source": "agent_001",
+            "target": "agent_001_dc_PHI",
+            "label": "touches_data"
+          },
+          {
+            "source": "agent_001",
+            "target": "agent_001_dc_claims_data",
+            "label": "touches_data"
+          },
+          {
+            "source": "agent_001",
+            "target": "agent_001_policy",
+            "label": "recommended_policy"
+          }
+        ]
+      }
+    },
+    {
+      "agent_id": "agent_002",
+      "nhi_id": null,
+      "workload_id": "billing-summarizer",
+      "framework": "crewai",
+      "provider": null,
+      "data_classes": [
+        "PII"
+      ],
+      "tools": [
+        "internal_summarize",
+        "s3_admin_delete",
+        "stripe_read"
+      ],
+      "risk_score": 87,
+      "risk_tier": "HIGH",
+      "recommended_policy": "audit-all-llm-calls",
+      "correlation_confidence": 0.99,
+      "policy_recommendation": {
+        "policy": "audit-all-llm-calls",
+        "confidence": 0.6,
+        "evidence": [
+          "Tools in use: internal_summarize, s3_admin_delete, stripe_read",
+          "Default audit policy for agentic workload"
+        ],
+        "rationale": "Baseline audit policy for monitored agent workloads."
+      },
+      "risk_findings": [
+        {
+          "rule_id": "R3_UNEXPECTED_TOOL",
+          "title": "Unexpected tool or permission use",
+          "severity": "HIGH",
+          "description": "Agent invoked tools outside its established baseline set.",
+          "evidence": [
+            "baseline tools: ['internal_summarize', 'stripe_read']",
+            "unexpected tools: ['s3_admin_delete']"
+          ]
+        }
+      ],
+      "graph": {
+        "agent_id": "agent_002",
+        "nodes": [
+          {
+            "id": "agent_002",
+            "label": "agent_002",
+            "type": "agent"
+          },
+          {
+            "id": "agent_002_identity",
+            "label": "billing-summarizer",
+            "type": "identity"
+          },
+          {
+            "id": "agent_002_tool_stripe_read",
+            "label": "stripe_read",
+            "type": "tool"
+          },
+          {
+            "id": "agent_002_tool_internal_summarize",
+            "label": "internal_summarize",
+            "type": "tool"
+          },
+          {
+            "id": "agent_002_tool_s3_admin_delete",
+            "label": "s3_admin_delete",
+            "type": "tool"
+          },
+          {
+            "id": "agent_002_dc_PII",
+            "label": "PII",
+            "type": "data_class"
+          },
+          {
+            "id": "agent_002_policy",
+            "label": "audit-all-llm-calls",
+            "type": "policy"
+          }
+        ],
+        "edges": [
+          {
+            "source": "agent_002",
+            "target": "agent_002_identity",
+            "label": "has_identity"
+          },
+          {
+            "source": "agent_002",
+            "target": "agent_002_tool_stripe_read",
+            "label": "uses_tool"
+          },
+          {
+            "source": "agent_002",
+            "target": "agent_002_tool_internal_summarize",
+            "label": "uses_tool"
+          },
+          {
+            "source": "agent_002",
+            "target": "agent_002_tool_s3_admin_delete",
+            "label": "uses_tool"
+          },
+          {
+            "source": "agent_002",
+            "target": "agent_002_dc_PII",
+            "label": "touches_data"
+          },
+          {
+            "source": "agent_002",
+            "target": "agent_002_policy",
+            "label": "recommended_policy"
+          }
+        ]
+      }
+    }
+  ],
+  "count": 2
+}

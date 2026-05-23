@@ -1,0 +1,10 @@
+{
+  "event_type": "CapabilityHint",
+  "event_id": "cap-001",
+  "timestamp": "2026-05-22T09:58:00Z",
+  "repo": "acme/claims-agent",
+  "workload_id": "claims-processor",
+  "framework_hint": "autogen",
+  "detected_imports": ["langchain", "langchain_anthropic", "boto3"],
+  "data_classes": ["PHI", "claims_data"]
+}

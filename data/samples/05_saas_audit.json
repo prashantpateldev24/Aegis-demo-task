@@ -1,0 +1,10 @@
+{
+  "event_type": "SaaSAuditEvent",
+  "event_id": "saas-001",
+  "timestamp": "2026-05-22T10:03:00Z",
+  "nhi_id": "role-aegis-shadow-agent",
+  "workload_id": "claims-processor",
+  "action": "invoke",
+  "resource": "external_llm",
+  "tool": "external_llm_call"
+}
